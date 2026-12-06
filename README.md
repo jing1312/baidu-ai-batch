@@ -90,6 +90,8 @@ msedge --remote-debugging-port=9222  --user-data-dir="C:\EdgeDebugProfile" --no-
 
 > 调试模式的浏览器和日常浏览器是分开的，需要在这里重新登录一次网盘，之后可以一直挂着。
 
+> 这条命令仅用于 Node/CDP 流程；使用油猴脚本时请在正常浏览器配置中启用 Tampermonkey（或兼容管理器），不要用这条禁用扩展的启动命令。
+
 ### 2. 安装配置
 
 ```bash
@@ -134,6 +136,9 @@ node bin/export-notes.cjs        # ③ 批量生成并导出 AI 笔记（--force
 | `outputDir` | 讲稿/笔记本地输出目录 | `output/` |
 | `skipList` | 跳过的视频名数组 | `[]` |
 | `minContentLen` | 判定内容有效的字数阈值（防「假成功」） | `100` |
+| `noteExportHoverSelector` | Node 脚本中「导出」悬停入口的 CSS 选择器 | 按文字查找 |
+| `noteExportButtonSelector` | Node 脚本中「导出到网盘」菜单项的 CSS 选择器 | 按文字查找 |
+| `noteExportTimeoutMs` | Node 脚本等待导出菜单出现的最长时间 | `15000` |
 
 > `config.json`、`state.json`、`output/` 已加入 `.gitignore`，不会把个人配置和文件传上去。
 
