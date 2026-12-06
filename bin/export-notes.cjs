@@ -120,15 +120,13 @@ async function processNote(browserCdp, item) {
 若页面后续再次改版，可在 `config.json` 中添加 `noteExportHoverSelector`（悬停入口的 CSS 选择器）和 `noteExportButtonSelector`（真正导出按钮的 CSS 选择器），覆盖默认文字定位。`noteExportTimeoutMs` 可调整入口和菜单的总等待时间，默认 15000 毫秒。
        */
 
+      if (!fs.existsSync(cfg.outputDir)) fs.mkdirSync(cfg.outputDir, { recursive: true });
+      const outputFile = path.join(cfg.outputDir, item.name.replace(/\.(mp4|mkv|mov|avi)$/i, '') + '_笔记.txt');
+      fs.writeFileSync(outputFile, content.text, 'utf8');
+
       await exportNote(noteTab.cdp, cfg);
       log('    已悬停并点击导出按钮，等待页面处理（请确认网盘中的导出文件）');
       await sleep(2000);
-
-      if (content.length > cfg.minContentLen) {
-        if (!fs.existsSync(cfg.outputDir)) fs.mkdirSync(cfg.outputDir, { recursive: true });
-        const outputFile = path.join(cfg.outputDir, item.name.replace(/\.(mp4|mkv|mov|avi)$/i, '') + '_笔记.txt');
-        fs.writeFileSync(outputFile, content.text, 'utf8');
-      }
 
       return { success: true, length: content.length };
     } finally {
